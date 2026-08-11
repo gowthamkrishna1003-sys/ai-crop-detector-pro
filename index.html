@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Crop Doctor — Agronomic Intelligence & Weather Platform</title>
+  
+  <!-- Google Fonts: Outfit for modern executive headlines, Plus Jakarta Sans for UI body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="agri-app">
+
+  <!-- Top Navigation Header -->
+  <header id="main-header" class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-symbol">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 1.2 4.5.5 7.8A7 7 0 0 1 11 20z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-title">AI Crop Doctor <span class="badge-pro">PRO</span></span>
+          <span class="brand-subtitle">Gemini Agronomic Intelligence &amp; Live Weather</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Live API Status Indicator -->
+        <div id="demo-badge" class="system-status-pill">
+          <span class="pulse-dot"></span>
+          <span id="demo-badge-text">Server-Side Gemini AI Active</span>
+        </div>
+
+        <!-- Temp Unit Switcher -->
+        <div class="temp-unit-toggle" role="radiogroup" aria-label="Temperature Unit">
+          <button id="unit-c" class="unit-toggle-btn active" role="radio" aria-checked="true">°C</button>
+          <button id="unit-f" class="unit-toggle-btn" role="radio" aria-checked="false">°F</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Toast Notifications Container -->
+  <div id="toast-container" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Hero Platform Banner -->
+  <section class="hero-banner" id="hero-banner">
+    <div class="hero-body">
+      <div class="hero-tag">
+        <span class="sparkle-icon">✨</span>
+        <span>Powered by Gemini Multimodal Vision, Google Search Grounding &amp; High-Thinking Reasoning</span>
+      </div>
+      <h1 class="hero-heading">Precision Crop Diagnostics &amp; Microclimate Intelligence</h1>
+      <p class="hero-subtext">Upload leaf photos for instant disease diagnosis, query real-time search-grounded regional pest updates, or conduct deep agronomist reasoning consults.</p>
+      
+      <div class="hero-capsules">
+        <div class="capsule">
+          <span class="cap-icon">🍃</span>
+          <span><strong>Vision AI Scan</strong> Instant Pathology</span>
+        </div>
+        <div class="capsule">
+          <span class="cap-icon">🧠</span>
+          <span><strong>High-Thinking Engine</strong> Deep Reasoning</span>
+        </div>
+        <div class="capsule">
+          <span class="cap-icon">🌐</span>
+          <span><strong>Search Grounding</strong> Live Regional Alerts</span>
+        </div>
+        <div class="capsule">
+          <span class="cap-icon">🌦️</span>
+          <span><strong>Open-Meteo</strong> Microclimate Spraying Window</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module Navigation Tabs Bar -->
+  <div class="nav-tabs-container">
+    <nav class="tabs-nav" aria-label="Platform Feature Modules">
+      <button type="button" id="tab-vision-btn" class="tab-btn active" data-tab="vision">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>Leaf Vision AI</span>
+      </button>
+
+      <button type="button" id="tab-thinking-btn" class="tab-btn" data-tab="thinking">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+        <span>Deep Thinking Consult</span>
+      </button>
+
+      <button type="button" id="tab-search-btn" class="tab-btn" data-tab="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Live Search Crop News</span>
+      </button>
+
+      <button type="button" id="tab-weather-btn" class="tab-btn" data-tab="weather">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+        <span>Farm Weather Dashboard</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Main Content Layout -->
+  <main class="main-content-wrap">
+
+    <!-- MODULE 1: LEAF VISION AI DIAGNOSIS -->
+    <section id="module-vision" class="feature-module active">
+      <div class="grid-dual">
+
+        <!-- Left Panel: Image Capture & Analysis Trigger -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <div class="header-badge-group">
+              <span class="badge-tag green">Gemini Vision AI</span>
+              <h2 class="panel-title">Crop Leaf Pathology Analyzer</h2>
+            </div>
+            <p class="panel-desc">Upload or capture a leaf photo to diagnose fungal blight, bacterial lesions, rusts, or pests with server-side AI.</p>
+          </div>
+
+          <!-- Drag and Drop Zone -->
+          <div id="drop-zone" class="upload-dropzone" tabindex="0" role="button" aria-label="Upload crop leaf image">
+            <input type="file" id="file-input" accept="image/*" capture="environment" class="file-input-hidden" />
+            
+            <div class="dropzone-inner">
+              <div class="icon-circle">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <p class="drop-primary"><strong>Drag &amp; drop leaf photo here</strong> or click to browse</p>
+              <p class="drop-sub">High-resolution leaf detail recommended (JPG, PNG, WEBP)</p>
+
+              <div class="upload-action-row">
+                <button type="button" id="browse-btn" class="btn btn-outline">
+                  📁 Choose File
+                </button>
+                <button type="button" id="camera-btn" class="btn btn-emerald">
+                  📷 Use Camera
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample Preset Leaf Selector -->
+          <div class="preset-section">
+            <span class="preset-label">Or test with a sample leaf:</span>
+            <div class="preset-chips">
+              <button type="button" class="chip-btn" data-sample="early-blight">
+                <span class="dot blight"></span> Tomato Blight
+              </button>
+              <button type="button" class="chip-btn" data-sample="corn-rust">
+                <span class="dot rust"></span> Corn Rust
+              </button>
+              <button type="button" class="chip-btn" data-sample="powdery-mildew">
+                <span class="dot mildew"></span> Powdery Mildew
+              </button>
+              <button type="button" class="chip-btn" data-sample="healthy-leaf">
+                <span class="dot healthy"></span> Healthy Leaf
+              </button>
+            </div>
+          </div>
+
+          <!-- Camera Live Modal Container -->
+          <div id="camera-modal" class="camera-panel hidden">
+            <div class="camera-top">
+              <span>Live Viewfinder</span>
+              <button type="button" id="close-camera-btn" class="btn-icon-close">&times;</button>
+            </div>
+            <div class="viewfinder-box">
+              <video id="camera-feed" autoplay playsinline muted></video>
+              <div class="viewfinder-frame">
+                <div class="corner-bracket top-l"></div>
+                <div class="corner-bracket top-r"></div>
+                <div class="corner-bracket bot-l"></div>
+                <div class="corner-bracket bot-r"></div>
+                <p class="frame-guide">Align leaf centered in frame</p>
+              </div>
+            </div>
+            <canvas id="camera-canvas" class="hidden-canvas"></canvas>
+            <div class="camera-bottom">
+              <button type="button" id="switch-camera-btn" class="btn btn-sm btn-outline">🔄 Switch Camera</button>
+              <button type="button" id="shutter-btn" class="shutter-trigger" aria-label="Capture leaf photo">
+                <span class="shutter-core"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selected Preview Stage -->
+          <div id="preview-container" class="preview-stage hidden">
+            <div class="image-viewport">
+              <img id="leaf-preview-img" src="" alt="Selected leaf preview" />
+              
+              <!-- Scanning Laser Overlay -->
+              <div id="scan-overlay" class="scan-overlay hidden">
+                <div class="laser-beam"></div>
+                <div class="grid-mesh"></div>
+                <div class="scan-pill">
+                  <span class="sparkle">⚡</span>
+                  <span id="scan-status-text">Gemini Multimodal AI Analyzing...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-controls">
+              <button type="button" id="analyze-btn" class="btn btn-gold btn-glow">
+                ✨ Run Gemini AI Vision Diagnosis
+              </button>
+              <button type="button" id="retake-btn" class="btn btn-outline">
+                Change Photo
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div id="analysis-progress" class="progress-box hidden">
+            <div class="progress-track">
+              <div id="progress-bar-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-info">
+              <span id="progress-step-text">Sending leaf image to Gemini AI server...</span>
+              <span id="progress-percent-text">0%</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Panel: Diagnostic Results Output -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <div class="header-badge-group">
+              <span class="badge-tag dark">Diagnostic Report</span>
+              <h2 class="panel-title">Pathology &amp; Treatment Analysis</h2>
+            </div>
+            <p class="panel-desc">Structured, scientifically grounded recommendations generated by Gemini AI.</p>
+          </div>
+
+          <!-- Initial Empty State -->
+          <div id="result-empty-state" class="empty-state-box">
+            <div class="empty-icon">🍃</div>
+            <h3>No Leaf Analyzed Yet</h3>
+            <p>Select or upload a leaf photo on the left and click <strong>"Run Gemini AI Vision Diagnosis"</strong> to view immediate diagnostic feedback and tailored organic/chemical treatment plans.</p>
+          </div>
+
+          <!-- Diagnosis Result Card -->
+          <div id="result-container" class="diagnostic-result-card hidden">
+            <div class="result-header-bar">
+              <div class="header-left">
+                <span id="res-severity-badge" class="severity-pill moderate">Moderate Severity</span>
+                <span id="res-crop-category" class="crop-category-text">Solanaceae Family</span>
+              </div>
+              <div id="res-confidence-meter" class="confidence-badge">
+                🎯 <span id="res-confidence-value">94%</span> Confidence
+              </div>
+            </div>
+
+            <div class="title-block">
+              <h3 id="res-disease-name" class="disease-title">Early Blight</h3>
+              <p id="res-scientific-name" class="scientific-title">Alternaria solani</p>
+            </div>
+
+            <!-- Symptoms list -->
+            <div class="section-block">
+              <h4 class="block-heading">Matched Leaf Lesions &amp; Symptoms</h4>
+              <ul id="res-symptoms-list" class="symptom-bullets">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+            <!-- Action Plan -->
+            <div class="section-block">
+              <h4 class="block-heading highlight">Integrated Treatment Action Plan</h4>
+
+              <div class="treatment-stack">
+                <div class="treatment-card immediate">
+                  <span class="card-tag">⚡ Immediate Intervention</span>
+                  <p id="res-rec-immediate">Prune lower affected leaves to stop fungal spore spread.</p>
+                </div>
+
+                <div class="treatment-grid">
+                  <div class="treatment-card organic">
+                    <span class="card-tag organic">🌿 Organic Treatment</span>
+                    <p id="res-rec-organic">Foliar spray with Copper Octanoate or Neem Oil every 7 days.</p>
+                  </div>
+                  <div class="treatment-card chemical">
+                    <span class="card-tag chemical">🧪 Chemical Control</span>
+                    <p id="res-rec-chemical">Apply Chlorothalonil or Mancozeb fungicide spray.</p>
+                  </div>
+                </div>
+
+                <div class="treatment-card prevention">
+                  <span class="card-tag prevention">🛡️ Long-Term Prevention</span>
+                  <p id="res-rec-prevention">Practice 3-year crop rotation and use drip line irrigation.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="result-footer-actions">
+              <button type="button" id="save-diagnosis-btn" class="btn btn-outline btn-sm">
+                💾 Save Diagnosis Log
+              </button>
+              <button type="button" id="reset-diagnosis-btn" class="btn btn-outline btn-sm">
+                Diagnose Another
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 2: DEEP THINKING AGRONOMIST CONSULTATION -->
+    <section id="module-thinking" class="feature-module hidden">
+      <div class="card-panel max-w-4xl">
+        <div class="panel-header">
+          <div class="header-badge-group">
+            <span class="badge-tag gold">High-Thinking Mode</span>
+            <h2 class="panel-title">Gemini 3.1 Pro Deep Agronomist Consultation</h2>
+          </div>
+          <p class="panel-desc">Leverages Gemini 3.1 Pro with high thinking reasoning level (`ThinkingLevel.HIGH`) to solve complex, multi-variable agricultural challenges (soil chemistry + disease history + climate stress).</p>
+        </div>
+
+        <form id="deep-consult-form" class="consult-form" onsubmit="return false;">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="consult-crop" class="form-label">Crop Name &amp; Variety</label>
+              <input type="text" id="consult-crop" class="form-input" placeholder="e.g. Heirloom Tomato, Yellow Corn, Wheat" />
+            </div>
+            <div class="form-group">
+              <label for="consult-soil" class="form-label">Soil Conditions / pH</label>
+              <input type="text" id="consult-soil" class="form-input" placeholder="e.g. Clay Loam, pH 6.8, High Salinity" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="consult-irrigation" class="form-label">Irrigation &amp; Drainage</label>
+              <input type="text" id="consult-irrigation" class="form-input" placeholder="e.g. Drip Irrigation, Overhead Sprinkler, High Moisture" />
+            </div>
+            <div class="form-group">
+              <label for="consult-weather" class="form-label">Microclimate &amp; Temperature</label>
+              <input type="text" id="consult-weather" class="form-input" placeholder="e.g. High Nighttime Humidity (85%), 32°C Highs" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="consult-query" class="form-label">Detailed Agronomic Problem Statement *</label>
+            <textarea id="consult-query" class="form-textarea" rows="4" placeholder="Describe the complex problem in detail (e.g., Lower leaves developing brown necrotic rings with yellow halos after heavy rains, soil is slightly alkaline, drip irrigated, previous crop was potatoes 2 years ago. Need complete diagnostic breakdown and risk matrix)..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-deep-consult" class="btn btn-gold btn-lg">
+              🧠 Run High-Thinking Reasoning Consult
+            </button>
+          </div>
+        </form>
+
+        <!-- Loading Indicator for Deep Consult -->
+        <div id="thinking-loading" class="thinking-loader-box hidden">
+          <div class="brain-spinner"></div>
+          <p class="loader-title">Gemini 3.1 Pro Reasoning Engine Thinking...</p>
+          <p class="loader-sub">Evaluating multi-variable plant pathology, soil chemistry, and microclimatic risk factors with high thinking depth.</p>
+        </div>
+
+        <!-- Deep Consult Report Output -->
+        <div id="deep-report-container" class="report-box hidden">
+          <div class="report-header">
+            <h3>🔬 Expert Agronomist Deep Reasoning Report</h3>
+            <span class="model-badge">gemini-3.1-pro-preview (ThinkingLevel.HIGH)</span>
+          </div>
+          <div id="deep-report-content" class="report-markdown-body">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 3: GOOGLE SEARCH GROUNDED CROP NEWS & PEST ALERTS -->
+    <section id="module-search" class="feature-module hidden">
+      <div class="card-panel max-w-4xl">
+        <div class="panel-header">
+          <div class="header-badge-group">
+            <span class="badge-tag blue">Google Search Grounding</span>
+            <h2 class="panel-title">Real-Time Regional Crop News &amp; Pest Outbreak Alerts</h2>
+          </div>
+          <p class="panel-desc">Uses Gemini search grounding (`googleSearch`) to query live up-to-date web intelligence on regional disease outbreaks, market news, and localized farming advisories.</p>
+        </div>
+
+        <form id="search-news-form" class="search-news-bar" onsubmit="return false;">
+          <div class="input-with-icon">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-location-input" class="search-input" placeholder="Enter farm region or city (e.g., Fresno CA, Punjab, Iowa, Nairobi)..." required />
+          </div>
+
+          <input type="text" id="search-crop-input" class="search-input-sub" placeholder="Crop (e.g. Tomato, Corn, Wheat)" />
+
+          <button type="submit" id="submit-search-news" class="btn btn-emerald">
+            🌐 Search Grounded Intelligence
+          </button>
+        </form>
+
+        <!-- Search Loading State -->
+        <div id="search-news-loading" class="search-loader hidden">
+          <div class="radar-spinner"></div>
+          <p>Querying Google Search for live regional agricultural alerts and pest notices...</p>
+        </div>
+
+        <!-- Search Results Display -->
+        <div id="search-news-results" class="search-results-box hidden">
+          <div class="results-header">
+            <h3>📍 Grounded Regional Intelligence for <span id="news-location-label">Fresno, CA</span></h3>
+          </div>
+
+          <div id="news-summary-content" class="news-body-text">
+            <!-- Dynamically populated -->
+          </div>
+
+          <div class="citations-block">
+            <h4>Verified Web Sources &amp; References:</h4>
+            <ul id="news-sources-list" class="source-links-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 4: FARM WEATHER & MICROCLIMATE DASHBOARD -->
+    <section id="module-weather" class="feature-module hidden">
+      <div class="card-panel">
+        <div class="panel-header">
+          <div class="header-badge-group">
+            <span class="badge-tag dark">Open-Meteo Integration</span>
+            <h2 class="panel-title">Hyper-Local Microclimate &amp; Spraying Window Forecast</h2>
+          </div>
+          <p class="panel-desc">Real-time weather metrics, rainfall probabilities, and agricultural spraying window advisories based on wind, humidity, and rain risk.</p>
+        </div>
+
+        <!-- Location Controls -->
+        <div class="location-bar">
+          <form id="weather-location-form" class="loc-search-form" onsubmit="return false;">
+            <input type="text" id="weather-city-input" class="loc-input" placeholder="Search city or village name..." />
+            <button type="submit" class="btn btn-outline">Search Location</button>
+          </form>
+
+          <button type="button" id="geo-btn-weather" class="btn btn-emerald">
+            📍 <span id="geo-text-label">Use GPS Location</span>
+          </button>
+        </div>
+
+        <!-- Active Location Pill -->
+        <div class="active-location-card">
+          <div class="pin-icon">📍</div>
+          <div class="loc-details">
+            <span id="loc-name-label" class="loc-title">Fresno, California, USA</span>
+            <span id="loc-coords-label" class="loc-coords">36.7468° N, 119.7726° W</span>
+          </div>
+          <button type="button" id="refresh-weather-btn" class="btn-icon-refresh" title="Refresh Live Weather">
+            🔄
+          </button>
+        </div>
+
+        <!-- Weather Loading Spinner -->
+        <div id="weather-loading" class="weather-loader hidden">
+          <div class="spinner"></div>
+          <p>Fetching Open-Meteo hyper-local weather forecast...</p>
+        </div>
+
+        <!-- Weather Main Grid -->
+        <div id="weather-content" class="weather-dashboard-grid">
+          
+          <!-- Hero Temp Card -->
+          <div class="temp-hero-card">
+            <div class="temp-left">
+              <div class="temp-val-row">
+                <span id="wx-temp-val" class="temp-val">28</span>
+                <span id="wx-temp-unit" class="temp-unit">°C</span>
+              </div>
+              <div id="wx-condition-text" class="condition-name">Partly Cloudy</div>
+              <div class="hi-low">
+                <span id="wx-hi-temp">High: 31°C</span> &bull; <span id="wx-low-temp">Low: 19°C</span>
+              </div>
+            </div>
+
+            <div id="wx-icon-container" class="weather-icon-box">
+              <!-- Injected SVG -->
+            </div>
+          </div>
+
+          <!-- Agricultural Metrics Grid -->
+          <div class="metrics-quad-grid">
+            <div class="metric-box">
+              <span class="m-icon">💧</span>
+              <div class="m-data">
+                <span class="m-label">Relative Humidity</span>
+                <span id="wx-humidity" class="m-value">62%</span>
+              </div>
+            </div>
+
+            <div class="metric-box">
+              <span class="m-icon">🌧️</span>
+              <div class="m-data">
+                <span class="m-label">Rain Risk Today</span>
+                <span id="wx-rain-prob" class="m-value">15%</span>
+              </div>
+            </div>
+
+            <div class="metric-box">
+              <span class="m-icon">💨</span>
+              <div class="m-data">
+                <span class="m-label">Wind Speed</span>
+                <span id="wx-wind" class="m-value">12 km/h</span>
+              </div>
+            </div>
+
+            <div class="metric-box">
+              <span class="m-icon">☀️</span>
+              <div class="m-data">
+                <span class="m-label">Sun &amp; UV Index</span>
+                <span id="wx-uv" class="m-value">Moderate (5)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rain Timeline Bar -->
+          <div class="rain-timeline-card">
+            <div class="timeline-head">
+              <span class="title">☔ 6-Hour Rainfall Timeline</span>
+              <span id="rain-summary-tag" class="tag low">Low Rain Risk</span>
+            </div>
+            <div id="hourly-rain-strip" class="rain-bars-row">
+              <!-- Hourly bars injected dynamically -->
+            </div>
+          </div>
+
+          <!-- 5-Day Forecast -->
+          <div class="forecast-section">
+            <h3 class="forecast-heading">5-Day Agricultural Weather Outlook</h3>
+            <div id="forecast-grid" class="forecast-days-grid">
+              <!-- Daily cards injected dynamically -->
+            </div>
+          </div>
+
+          <!-- Microclimate Advisory -->
+          <div class="advisory-banner">
+            <div class="advisory-head">
+              <span>🌾 Farmer Microclimate Advisory</span>
+            </div>
+            <p id="wx-advisory-text" class="advisory-body">
+              Favorable spraying window today with calm winds (&lt; 15 km/h) and moderate humidity. Low risk of chemical leaf wash-off over the next 24 hours.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-info">
+        <p><strong>AI Crop Doctor PRO</strong> &mdash; Empowering global agriculture with Gemini AI &amp; Open-Meteo forecasts.</p>
+        <p class="disclaimer">Diagnostic recommendations are AI-assisted decision support tools. Consult local agricultural extension officers for widespread pest emergencies.</p>
+      </div>
+      <div class="footer-links">
+        <span>Server-Side Gemini 3.6 / 3.1 Pro Models</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script src="script.js" type="module"></script>
+</body>
+</html>

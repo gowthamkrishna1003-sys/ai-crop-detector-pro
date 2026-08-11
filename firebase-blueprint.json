@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profiles",
+      "description": "Registered or authenticated farm operators and agronomists",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "User full name" },
+        "photoURL": { "type": "string", "description": "Avatar URL" },
+        "createdAt": { "type": "string", "description": "Account registration timestamp" }
+      },
+      "subcollections": {
+        "diagnoses": {
+          "title": "Saved Diagnostic Logs",
+          "description": "Saved crop pathology analysis logs",
+          "properties": {
+            "disease": { "type": "string" },
+            "scientificName": { "type": "string" },
+            "crop": { "type": "string" },
+            "severity": { "type": "string" },
+            "confidence": { "type": "number" },
+            "imagePreview": { "type": "string" },
+            "recommendation": { "type": "map" },
+            "symptoms": { "type": "array" },
+            "createdAt": { "type": "string" }
+          }
+        },
+        "chats": {
+          "title": "Saved Agronomist AI Chats",
+          "description": "Multi-turn chatbot thread history",
+          "properties": {
+            "title": { "type": "string" },
+            "messages": { "type": "array" },
+            "createdAt": { "type": "string" },
+            "updatedAt": { "type": "string" }
+          }
+        },
+        "field_notes": {
+          "title": "Farm Field Notes",
+          "description": "Field notes, field logs and weather bookmarks",
+          "properties": {
+            "locationName": { "type": "string" },
+            "lat": { "type": "number" },
+            "lon": { "type": "number" },
+            "note": { "type": "string" },
+            "createdAt": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
